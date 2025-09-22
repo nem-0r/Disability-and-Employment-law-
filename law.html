@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disability and Employment Law: An Interactive Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #4A4A4A;
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #435A6F;
+            text-decoration: underline;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .tab.active {
+            border-color: #607d8b;
+            background-color: #CFD8DC;
+            color: #263238;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800">Disability and Employment Law</h1>
+            <div class="hidden md:flex space-x-6 text-gray-600 font-medium">
+                <a href="#framework" class="nav-link">The Law</a>
+                <a href="#concepts" class="nav-link">Key Concepts</a>
+                <a href="#data" class="nav-link">Data</a>
+                <a href="#responsibilities" class="nav-link">Duties</a>
+                <a href="#cases" class="nav-link">Court Cases</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#framework" class="block py-2 nav-link">The Law</a>
+            <a href="#concepts" class="block py-2 nav-link">Key Concepts</a>
+            <a href="#data" class="block py-2 nav-link">Data</a>
+            <a href="#responsibilities" class="block py-2 nav-link">Duties</a>
+            <a href="#cases" class="block py-2 nav-link">Court Cases</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Equal Opportunity in the Workplace</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600">
+                A simple guide to the laws that stop discrimination against people with disabilities at work.
+            </p>
+        </section>
+
+        <section id="framework" class="mb-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-2 text-gray-800">The Law</h3>
+            <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">This section covers the main law about disability rights at work. These laws aim to create a level playing field. They ensure people are judged on their skills and abilities, not their disability.</p>
+            <div class="bg-white rounded-lg shadow-lg p-8 md:p-10">
+                <h4 class="text-2xl font-bold text-[#435A6F] mb-4">Americans with Disabilities Act (ADA)</h4>
+                <p class="text-gray-700 mb-4">
+                    Passed in 1990, the ADA is a civil rights law. It forbids discrimination against people with disabilities in all parts of public life, including jobs.
+                </p>
+                <p class="text-gray-700 font-medium">Title I of the ADA is for jobs. It makes it against the law to discriminate against a qualified job applicant or employee with a disability in:</p>
+                <ul class="list-disc list-inside mt-4 space-y-2 text-gray-600">
+                    <li>Job application and hiring steps</li>
+                    <li>Hiring, promoting, or firing employees</li>
+                    <li>Pay and training for employees</li>
+                    <li>Other job terms and privileges</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="concepts" class="mb-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-2 text-gray-800">Key Concepts</h3>
+            <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">To understand disability law, you need to know these key terms. They are the base for legal review. Click each card to learn more about these important ideas.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card bg-white rounded-lg shadow-lg p-6 cursor-pointer" data-concept="disability">
+                    <h4 class="text-xl font-bold text-[#435A6F] mb-2">Who Is Protected?</h4>
+                    <p class="text-gray-600">Learn the legal meaning of "disability" under the ADA.</p>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 cursor-pointer" data-concept="accommodation">
+                    <h4 class="text-xl font-bold text-[#435A6F] mb-2">Reasonable Accommodation</h4>
+                    <p class="text-gray-600">What changes or adjustments must an employer provide?</p>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 cursor-pointer" data-concept="hardship">
+                    <h4 class="text-xl font-bold text-[#435A6F] mb-2">Undue Hardship</h4>
+                    <p class="text-gray-600">The limit on an employer's duty to provide an accommodation.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="data" class="mb-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-2 text-gray-800">Seeing the Employment Gap</h3>
+            <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">Data shows a gap in jobs between people with and without disabilities. This chart shows this gap clearly. Use the buttons to see how things like education can change the results.</p>
+             <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <div class="text-center mb-6">
+                    <button id="btnOverall" class="bg-[#607d8b] text-white px-4 py-2 rounded-md shadow hover:bg-[#546e7a] transition duration-300">Overall Employment</button>
+                    <button id="btnEducation" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md shadow hover:bg-gray-300 transition duration-300 ml-2">By Education Level</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="employmentChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="responsibilities" class="mb-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-center mb-2 text-gray-800">Rights and Duties</h3>
+            <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">The law sets rules for both employers and employees to ensure a fair workplace. This section lists the main duties of each side in the process of providing accommodation and preventing discrimination.</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h4 class="text-2xl font-bold text-center text-[#435A6F] mb-4">Employer's Duties</h4>
+                    <ul class="space-y-3 text-gray-600 list-disc list-inside">
+                        <li>Give reasonable accommodations for known disabilities.</li>
+                        <li>Work with the employee to find a good accommodation.</li>
+                        <li>Make sure there is no discrimination in any job process.</li>
+                        <li>Keep an employee's medical info private.</li>
+                        <li>Do not punish a person for asking for their rights under the ADA.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h4 class="text-2xl font-bold text-center text-[#435A6F] mb-4">Employee's Rights</h4>
+                    <ul class="space-y-3 text-gray-600 list-disc list-inside">
+                        <li>Be free from job discrimination because of a disability.</li>
+                        <li>Ask for a reasonable accommodation if needed to do a job.</li>
+                        <li>Take part in the process to find an accommodation.</li>
+                        <li>Expect their medical info to be private.</li>
+                        <li>File a complaint if they feel their rights were broken.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="cases" class="mb-20 scroll-mt-20">
+             <h3 class="text-3xl font-bold text-center mb-2 text-gray-800">Important Court Cases</h3>
+            <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">Court decisions have helped explain the ADA. They have shaped its real-world impact. These cases are key moments in disability employment law. Click each tab to read a short summary and its importance.</p>
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="-mb-px flex space-x-6" aria-label="Tabs">
+                        <button class="tab active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" data-case="sutton">Sutton v. United Air Lines</button>
+                        <button class="tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300" data-case="toyota">Toyota v. Williams</button>
+                        <button class="tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300" data-case="pga">PGA Tour, Inc. v. Martin</button>
+                    </nav>
+                </div>
+                <div id="case-content">
+                    <div class="case-info" id="sutton">
+                        <h4 class="text-xl font-bold text-[#435A6F] mb-2">Sutton v. United Air Lines, Inc. (1999)</h4>
+                        <p class="text-gray-700">The Supreme Court said that if a person's issue is fixed with tools (like glasses), they are not disabled under the ADA. This decision made the ADA’s definition of disability narrower. But it was mostly reversed by the ADA Amendments Act of 2008, which made it clear that a person’s issues should not be judged by how they are fixed.</p>
+                    </div>
+                     <div class="case-info hidden" id="toyota">
+                        <h4 class="text-xl font-bold text-[#435A6F] mb-2">Toyota Motor Mfg., Kentucky, Inc. v. Williams (2002)</h4>
+                        <p class="text-gray-700">The Court said a person must have an issue that seriously limits a major life activity. This also created a stricter rule for being disabled. This was later changed by the ADA Amendments Act of 2008. The new law made it easier for people to prove they have a disability.</p>
+                    </div>
+                     <div class="case-info hidden" id="pga">
+                        <h4 class="text-xl font-bold text-[#435A6F] mb-2">PGA Tour, Inc. v. Martin (2001)</h4>
+                        <p class="text-gray-700">The Court said letting professional golfer Casey Martin use a golf cart was a reasonable accommodation. This did not change the core of the game. This case was important. It applied the ADA to sports. It showed what a reasonable accommodation is without changing the job or activity in a major way.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="text-center text-gray-500 mt-20">
+            <div class="mb-4">
+                <p class="font-bold text-gray-700 mb-2">Sources:</p>
+                <ul class="list-none space-y-1">
+                    <li><a href="https://www.eeoc.gov/laws/guidance/ada-amendments-act-2008" class="text-blue-500 hover:underline" target="_blank">EEOC: ADA Amendments Act of 2008</a></li>
+                    <li><a href="https://www.bls.gov/news.release/disabl.nr0.htm" class="text-blue-500 hover:underline" target="_blank">Bureau of Labor Statistics: Persons with a Disability (2023)</a></li>
+                    <li><a href="https://www.eeoc.gov/laws/guidance/enforcement-guidance-reasonable-accommodation-and-undue-hardship-under-ada" class="text-blue-500 hover:underline" target="_blank">EEOC: Reasonable Accommodation and Undue Hardship</a></li>
+                </ul>
+            </div>
+            <p>&copy; 2025 Law Student Presentation. For educational purposes only.</p>
+        </footer>
+
+    </main>
+    
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div id="modal-content" class="bg-white rounded-lg shadow-2xl p-8 max-w-2xl w-full">
+             <h3 id="modal-title" class="text-2xl font-bold text-[#435A6F] mb-4"></h3>
+             <div id="modal-body" class="text-gray-700 space-y-3"></div>
+             <div id="gemini-input-container" class="hidden mt-4">
+                 <p class="text-sm text-gray-500 mb-2">What is the job title?</p>
+                 <input type="text" id="job-title-input" class="w-full px-3 py-2 border rounded-md" placeholder="e.g., software developer">
+                 <button id="get-examples-btn" class="mt-2 bg-[#607d8b] text-white px-4 py-2 rounded-md shadow hover:bg-[#546e7a] transition duration-300 w-full">Get Examples</button>
+                 <div id="gemini-loading" class="mt-4 text-center text-gray-500 hidden">Loading...</div>
+                 <div id="gemini-output" class="mt-4 text-gray-700"></div>
+                 <div id="gemini-error" class="mt-4 text-red-500 hidden"></div>
+             </div>
+             <button id="modal-close" class="mt-6 bg-[#607d8b] text-white px-4 py-2 rounded-md shadow hover:bg-[#546e7a] transition duration-300">Close</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const modalClose = document.getElementById('modal-close');
+            const geminiInputContainer = document.getElementById('gemini-input-container');
+            const jobTitleInput = document.getElementById('job-title-input');
+            const getExamplesBtn = document.getElementById('get-examples-btn');
+            const geminiLoading = document.getElementById('gemini-loading');
+            const geminiOutput = document.getElementById('gemini-output');
+            const geminiError = document.getElementById('gemini-error');
+
+            // --- LLM API Integration ---
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            async function generateExamples(jobTitle) {
+                geminiLoading.classList.remove('hidden');
+                geminiOutput.innerHTML = '';
+                geminiError.classList.add('hidden');
+
+                const prompt = `Provide a few examples of reasonable accommodations for a ${jobTitle}, formatted as a simple list. Use simple words and short sentences.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                };
+
+                try {
+                    let response;
+                    for (let i = 0; i < 3; i++) {
+                        response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (response.status !== 429) {
+                            break;
+                        }
+                        await new Promise(resolve => setTimeout(resolve, Math.pow(2, i) * 1000));
+                    }
+                    if (!response || !response.ok) {
+                        throw new Error('API request failed');
+                    }
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) {
+                        geminiOutput.innerHTML = text.replace(/\n/g, '<br>');
+                    } else {
+                        throw new Error('No content returned from API.');
+                    }
+                } catch (error) {
+                    console.error('API Error:', error);
+                    geminiError.textContent = 'Sorry, something went wrong. Please try again.';
+                    geminiError.classList.remove('hidden');
+                } finally {
+                    geminiLoading.classList.add('hidden');
+                }
+            }
+
+            getExamplesBtn.addEventListener('click', () => {
+                const jobTitle = jobTitleInput.value.trim();
+                if (jobTitle) {
+                    generateExamples(jobTitle);
+                } else {
+                    geminiOutput.innerHTML = 'Please enter a job title.';
+                }
+            });
+
+            // --- Modal and UI Logic ---
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const conceptData = {
+                disability: {
+                    title: 'What Is Disability?',
+                    body: `<p>Under the ADA, a disability is a physical or mental problem that makes a major life activity hard. This also includes people who have a history of a disability or are thought to have one.</p>
+                           <p><strong>Major life activities</strong> include, but are not limited to, caring for oneself, walking, seeing, hearing, eating, sleeping, lifting, bending, speaking, breathing, learning, reading, and working.</p>`
+                },
+                accommodation: {
+                    title: 'Reasonable Accommodation',
+                    body: `<p>A reasonable accommodation is any change to the work environment or how a job is done. This change lets a person with a disability have an equal chance at a job. Examples include:</p>
+                           <ul class="list-disc list-inside mt-2">
+                               <li>Making an office accessible</li>
+                               <li>Changing a job schedule or duties</li>
+                               <li>Getting new tools or devices</li>
+                               <li>Providing qualified readers or interpreters</li>
+                           </ul>
+                           <button id="gemini-feature-btn" class="mt-4 bg-[#435A6F] text-white px-4 py-2 rounded-md shadow hover:bg-[#394a5a] transition duration-300">Get Accommodation Examples ✨</button>`
+                },
+                hardship: {
+                    title: 'Undue Hardship',
+                    body: `<p>An employer does not have to provide an accommodation if it causes "undue hardship." This means the change would be very difficult or too expensive.</p>
+                           <p>Factors like the cost of the accommodation, the size of the business, and its financial resources are considered. It is a high standard to meet.</p>`
+                }
+            };
+            
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const conceptKey = card.dataset.concept;
+                    const data = conceptData[conceptKey];
+                    modalTitle.textContent = data.title;
+                    modalBody.innerHTML = data.body;
+                    geminiInputContainer.classList.add('hidden');
+                    geminiOutput.innerHTML = '';
+                    geminiError.classList.add('hidden');
+                    
+                    if (conceptKey === 'accommodation') {
+                        document.getElementById('gemini-feature-btn').addEventListener('click', () => {
+                             modalBody.innerHTML = '<h4>Get Accommodation Examples</h4>';
+                             geminiInputContainer.classList.remove('hidden');
+                        }, { once: true });
+                    }
+
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                });
+            });
+            
+            function closeModal() {
+                 modal.classList.add('hidden');
+                 modal.classList.remove('flex');
+            }
+            
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            const caseTabs = document.querySelectorAll('.tab');
+            const caseContents = document.querySelectorAll('.case-info');
+
+            caseTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    caseTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    const caseId = tab.dataset.case;
+                    caseContents.forEach(content => {
+                        if (content.id === caseId) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            const ctx = document.getElementById('employmentChart').getContext('2d');
+            const dataOverall = {
+                labels: ['With a Disability', 'Without a Disability'],
+                datasets: [{
+                    label: 'Employment Rate in %',
+                    data: [21.3, 67.6],
+                    backgroundColor: ['#607d8b', '#CFD8DC'],
+                    borderColor: ['#546e7a', '#B0BEC5'],
+                    borderWidth: 1
+                }]
+            };
+            const dataEducation = {
+                labels: ['Less than High School', 'High School Graduate', 'Some College', 'Bachelor\'s degree +'],
+                datasets: [{
+                    label: 'With a Disability',
+                    data: [13.2, 24.3, 29.5, 37.1],
+                    backgroundColor: '#607d8b',
+                    borderColor: '#546e7a',
+                    borderWidth: 1
+                }, {
+                    label: 'Without a Disability',
+                    data: [49.7, 66.8, 74.5, 80.7],
+                    backgroundColor: '#CFD8DC',
+                    borderColor: '#B0BEC5',
+                    borderWidth: 1
+                }]
+            };
+
+            const chartConfig = {
+                type: 'bar',
+                data: dataOverall,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                        title: {
+                            display: true,
+                            text: 'Employment Rates (2023 BLS Data)',
+                            font: { size: 16 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                             ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const employmentChart = new Chart(ctx, chartConfig);
+
+            document.getElementById('btnOverall').addEventListener('click', function() {
+                employmentChart.data = dataOverall;
+                employmentChart.options.plugins.legend.display = false;
+                employmentChart.update();
+                this.classList.add('bg-[#607d8b]', 'text-white');
+                this.classList.remove('bg-gray-200', 'text-gray-700');
+                document.getElementById('btnEducation').classList.add('bg-gray-200', 'text-gray-700');
+                document.getElementById('btnEducation').classList.remove('bg-[#607d8b]', 'text-white');
+            });
+
+            document.getElementById('btnEducation').addEventListener('click', function() {
+                employmentChart.data = dataEducation;
+                employmentChart.options.plugins.legend.display = true;
+                employmentChart.update();
+                this.classList.add('bg-[#607d8b]', 'text-white');
+                this.classList.remove('bg-gray-200', 'text-gray-700');
+                document.getElementById('btnOverall').classList.add('bg-gray-200', 'text-gray-700');
+                document.getElementById('btnOverall').classList.remove('bg-[#607d8b]', 'text-white');
+            });
+        });
+    </script>
+</body>
+</html>
